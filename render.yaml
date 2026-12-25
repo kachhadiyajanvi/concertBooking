@@ -1,0 +1,34 @@
+# One-click Render Blueprint for StagePass (Single-Service MERN + Socket.IO)
+# Serves BOTH the Express + Socket.IO API and the built React frontend (client/dist)
+services:
+  - type: web
+    name: stagepass-concert-booking
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: "1"
+      - key: MONGODB_URI
+        sync: false # Paste your MongoDB Atlas replica-set URI in Render dashboard
+      - key: JWT_SECRET
+        generateValue: true # Render generates a strong random secret automatically
+      - key: CLIENT_ORIGIN
+        sync: false # Set to your Render URL, e.g. https://stagepass-concert-booking.onrender.com
+      - key: HOLD_DURATION_SECONDS
+        value: "180"
+      - key: MAX_SEATS_PER_HOLD
+        value: "6"
+      - key: PAYMENT_GRACE_SECONDS
+        value: "30"
+      - key: SWEEP_INTERVAL_MS
+        value: "2000"
+      - key: CONVENIENCE_FEE_RATE
+        value: "0.06"
+      - key: ENABLE_LAB_ENDPOINTS
+        value: "true" # Set to "false" if you want to disable the stress-test endpoint in strict prod
