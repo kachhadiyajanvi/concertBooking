@@ -1,0 +1,57 @@
+# Dependencies (never push to Git — installed via npm install on server/host)
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Environment variables & secrets (keep *.example templates only)
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+client/.env
+client/.env.*
+!client/.env.example
+
+# Build outputs (rebuilt on deploy via npm run build)
+dist/
+client/dist/
+build/
+.vite/
+
+# Local database / cache / temp data
+data/
+*.db
+*.sqlite
+mongodb-data/
+.cache/
+tmp/
+temp/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Coverage & test artifacts
+coverage/
+.nyc_output/
+
+# Editor & OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Optional local secrets / certs
+*.pem
+*.key
+*.crt
