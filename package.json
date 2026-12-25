@@ -10,7 +10,7 @@
     "build": "npm --prefix client run build",
     "start": "npm --prefix server start",
     "test:concurrency": "npm --prefix server run test:concurrency",
-    "install:all": "npm --prefix server install && npm --prefix client install"
+    "install:all": "npm --prefix server install --omit=dev && npm --prefix client install --include=dev"
   },
   "engines": {
     "node": ">=18.0.0"
